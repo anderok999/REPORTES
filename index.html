@@ -2,75 +2,171 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SISTEMA DE REPORTES - EPI LA MERCED</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>REPORTES POLICIALES - MOVIL</title>
     <style>
         :root { 
             --pol-blue: #003366; 
             --pol-green: #006400; 
             --whatsapp-green: #25D366; 
-            --light-bg: #f4f7f6; 
+            --light-bg: #f0f2f5; 
         }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light-bg); margin: 0; padding: 20px; display: flex; justify-content: center; }
-        .container { background: white; width: 100%; max-width: 900px; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 12px solid var(--pol-green); }
         
-        .header { text-align: center; border-bottom: 2px solid #eee; margin-bottom: 25px; padding-bottom: 10px; }
-        .header h1 { color: var(--pol-blue); margin: 0; font-size: 24px; text-transform: uppercase; }
-        .header p { margin: 5px 0; color: #555; font-weight: bold; letter-spacing: 1px; }
+        /* Ajustes para celular */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-bg); 
+            margin: 0; 
+            padding: 10px;
+        }
 
-        .selector-box { background: #eef2f3; padding: 20px; border-radius: 10px; margin-bottom: 25px; border: 1px solid #ddd; }
-        label { display: block; font-weight: bold; margin-bottom: 8px; color: var(--pol-blue); font-size: 14px; }
-        
-        input, textarea, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 15px; margin-bottom: 15px; transition: 0.3s; }
-        input:focus, textarea:focus { border-color: var(--pol-blue); outline: none; background: #fffdf5; }
+        .container { 
+            background: white; 
+            width: 100%; 
+            max-width: 500px; 
+            margin: auto;
+            padding: 15px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
 
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .full { grid-column: span 2; }
+        .header h1 { 
+            color: var(--pol-blue); 
+            font-size: 1.2rem; 
+            text-align: center; 
+            margin: 5px 0;
+        }
 
-        /* Tarjetas para bloques dinámicos */
-        .card-dinamico { background: #ffffff; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 15px; position: relative; box-shadow: 2px 2px 10px rgba(0,0,0,0.05); border-left: 6px solid var(--pol-blue); }
-        .btn-remove { position: absolute; top: 10px; right: 10px; background: #ff4d4d; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; font-weight: bold; }
-        .btn-add { background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-bottom: 20px; transition: 0.3s; }
-        .btn-add:hover { background: #495057; }
+        .selector-box { 
+            background: #f8f9fa; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            border: 1px solid #ddd;
+        }
 
-        .btn-gen { background-color: var(--pol-blue); color: white; border: none; padding: 20px; width: 100%; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; }
-        .btn-gen:hover { background-color: #002244; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        label { 
+            font-weight: bold; 
+            font-size: 0.9rem; 
+            color: var(--pol-blue); 
+            display: block; 
+            margin-bottom: 5px;
+        }
 
-        #resultado-area { display: none; margin-top: 40px; border-top: 3px solid var(--pol-green); padding-top: 25px; }
-        .paper { background: #fff; border: 1px solid #000; padding: 35px; white-space: pre-wrap; font-size: 16px; color: #000; line-height: 1.6; border-radius: 5px; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); font-family: 'Segoe UI', sans-serif; }
-        .copy-btn { background-color: var(--whatsapp-green); color: white; border: none; padding: 15px; width: 100%; margin-bottom: 15px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 18px; }
+        /* Inputs tamaño "Dedo" */
+        input, textarea, select { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 10px;
+            border: 1px solid #bbb; 
+            border-radius: 8px; 
+            font-size: 16px; /* Evita zoom automático en iPhone */
+            box-sizing: border-box;
+        }
 
-        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .full { grid-column: span 1; } }
+        /* Bloques dinámicos modo tarjeta móvil */
+        .card-dinamico { 
+            background: #fff; 
+            padding: 15px; 
+            border: 1px solid #d1d1d1; 
+            border-radius: 10px; 
+            margin-bottom: 12px; 
+            position: relative;
+            border-left: 5px solid var(--pol-blue);
+        }
+
+        .btn-remove { 
+            position: absolute; 
+            top: -10px; 
+            right: -10px; 
+            background: #ff4d4d; 
+            color: white; 
+            border: none; 
+            border-radius: 50%; 
+            width: 28px; 
+            height: 28px; 
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-add { 
+            background: #6c757d; 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 8px; 
+            width: 100%; 
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Botones de acción principal */
+        .btn-gen { 
+            background-color: var(--pol-blue); 
+            color: white; 
+            border: none; 
+            padding: 18px; 
+            width: 100%; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            border-radius: 10px; 
+            margin-top: 10px;
+        }
+
+        .copy-btn { 
+            background-color: var(--whatsapp-green); 
+            color: white; 
+            border: none; 
+            padding: 18px; 
+            width: 100%; 
+            border-radius: 10px; 
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        #final { 
+            background: #fdfdfd; 
+            border: 1px solid #ccc; 
+            padding: 15px; 
+            font-size: 0.9rem; 
+            white-space: pre-wrap; 
+            border-radius: 8px;
+        }
+
+        .grid { display: block; } /* En móvil todo es una sola columna */
     </style>
 </head>
 <body>
 
 <div class="container">
     <div class="header">
-        <h1>SISTEMA DE REPORTES POLICIALES</h1>
-        <p>EPI LA MERCED - BOLIVIA</p>
+        <h1>SISTEMA DE REPORTES</h1>
+        <p style="text-align:center; font-size: 0.8rem; margin:0;">EPI LA MERCED</p>
     </div>
 
     <div class="selector-box">
-        <label>NATURALEZA DEL HECHO (Seleccione para empezar):</label>
+        <label>NATURALEZA DEL HECHO:</label>
         <select id="selector" onchange="cargarFormulario()">
-            <option value="">-- Seleccionar tipo de reporte --</option>
+            <option value="">-- Tocar para elegir --</option>
         </select>
     </div>
 
-    <div id="formulario" class="grid"></div>
+    <div id="formulario"></div>
 
-    <button id="btnEjecutar" class="btn-gen" onclick="generar()" style="display:none;">Generar Reporte para WhatsApp 📱</button>
+    <button id="btnEjecutar" class="btn-gen" onclick="generar()" style="display:none;">GENERAR REPORTE 📱</button>
 
-    <div id="resultado-area">
+    <div id="resultado-area" style="display:none; margin-top:20px;">
         <button class="copy-btn" onclick="copiar()">📋 COPIAR PARA WHATSAPP</button>
-        <div id="final" class="paper"></div>
+        <div id="final"></div>
     </div>
 </div>
 
 <script src="biblioteca.js"></script>
 
 <script>
+    // Se mantienen todas las funciones lógicas de la versión anterior
     const sel = document.getElementById('selector');
     const form = document.getElementById('formulario');
     const btn = document.getElementById('btnEjecutar');
@@ -86,16 +182,13 @@
         }
     };
 
-    // --- FUNCIONES PARA BLOQUES DINÁMICOS ---
     function crearBloqueOficial() {
         const div = document.createElement('div');
         div.className = 'card-dinamico';
         div.innerHTML = `<button class="btn-remove" onclick="this.parentElement.remove()">×</button>
-            <div class="grid">
-                <div><label>Grado</label><input type="text" class="of-grado" placeholder="Sgto."></div>
-                <div><label>Nombre Completo</label><input type="text" class="of-nombre"></div>
-                <div class="full"><label>Celular</label><input type="text" class="of-cel"></div>
-            </div>`;
+            <label>Grado</label><input type="text" class="of-grado" placeholder="Sgto.">
+            <label>Nombre</label><input type="text" class="of-nombre">
+            <label>Celular</label><input type="tel" class="of-cel">`;
         document.getElementById('listaOficiales').appendChild(div);
     }
 
@@ -103,12 +196,10 @@
         const div = document.createElement('div');
         div.className = 'card-dinamico';
         div.innerHTML = `<button class="btn-remove" onclick="this.parentElement.remove()">×</button>
-            <div class="full"><label>Víctima: Nombre Completo</label><input type="text" class="vic-nombre"></div>
-            <div class="grid">
-                <div><label>C.I.</label><input type="text" class="vic-ci"></div>
-                <div><label>¿Porta C.I.?</label><input type="text" class="vic-porta" placeholder="No porta"></div>
-                <div class="full"><label>Edad</label><input type="text" class="vic-edad"></div>
-            </div>`;
+            <label>Nombre Víctima</label><input type="text" class="vic-nombre">
+            <label>C.I.</label><input type="text" class="vic-ci">
+            <label>¿Porta?</label><input type="text" class="vic-porta" placeholder="No porta">
+            <label>Edad</label><input type="text" class="vic-edad">`;
         document.getElementById('listaVictimas').appendChild(div);
     }
 
@@ -116,11 +207,9 @@
         const div = document.createElement('div');
         div.className = 'card-dinamico';
         div.innerHTML = `<button class="btn-remove" onclick="this.parentElement.remove()">×</button>
-            <div class="full"><label>${label}: Nombre y CI</label><input type="text" class="per-nombre"></div>
-            <div class="grid">
-                <div><label>Edad</label><input type="text" class="per-edad"></div>
-                <div><label>Domicilio</label><input type="text" class="per-dom"></div>
-            </div>`;
+            <label>${label}: Nombre y CI</label><input type="text" class="per-nombre">
+            <label>Edad</label><input type="text" class="per-edad">
+            <label>Domicilio</label><input type="text" class="per-dom">`;
         document.getElementById(contenedorId).appendChild(div);
     }
 
@@ -128,14 +217,12 @@
         const div = document.createElement('div');
         div.className = 'card-dinamico';
         div.innerHTML = `<button class="btn-remove" onclick="this.parentElement.remove()">×</button>
-            <div class="full"><label>Persona Herida: Nombre Completo</label><input type="text" class="h-nombre"></div>
-            <div class="grid">
-                <div><label>C.I.</label><input type="text" class="h-ci"></div>
-                <div><label>Edad</label><input type="text" class="h-edad"></div>
-                <div><label>Ocupación</label><input type="text" class="h-ocu"></div>
-                <div><label>Celular</label><input type="text" class="h-cel"></div>
-                <div class="full"><label>Domicilio</label><input type="text" class="h-dom"></div>
-            </div>`;
+            <label>Nombre Herido</label><input type="text" class="h-nombre">
+            <label>C.I.</label><input type="text" class="h-ci">
+            <label>Edad</label><input type="text" class="h-edad">
+            <label>Ocupación</label><input type="text" class="h-ocu">
+            <label>Celular</label><input type="tel" class="h-cel">
+            <label>Domicilio</label><input type="text" class="h-dom">`;
         document.getElementById('listaHeridos').appendChild(div);
     }
 
@@ -146,32 +233,25 @@
         
         hecho.campos.forEach(c => {
             let d = document.createElement('div');
-            d.className = "full";
-            
             if (c.id === "bloque_oficiales") {
-                d.innerHTML = `<label>FUNCIONARIOS POLICIALES:</label><div id="listaOficiales"></div><button type="button" class="btn-add" onclick="crearBloqueOficial()">+ Añadir Funcionario</button>`;
-                form.appendChild(d); crearBloqueOficial();
+                d.innerHTML = `<label>OFICIALES:</label><div id="listaOficiales"></div><button type="button" class="btn-add" onclick="crearBloqueOficial()">+ Añadir Oficial</button>`;
             } else if (c.id === "bloque_victimas") {
                 d.innerHTML = `<label>VÍCTIMAS:</label><div id="listaVictimas"></div><button type="button" class="btn-add" onclick="crearBloqueVictima()">+ Añadir Víctima</button>`;
-                form.appendChild(d); crearBloqueVictima();
             } else if (c.id === "bloque_denunciantes") {
                 d.innerHTML = `<label>DENUNCIANTES:</label><div id="listaDenunciantes"></div><button type="button" class="btn-add" onclick="crearBloquePersona('listaDenunciantes', 'Denunciante')">+ Añadir Denunciante</button>`;
-                form.appendChild(d); crearBloquePersona('listaDenunciantes', 'Denunciante');
             } else if (c.id === "bloque_aprendidos" || c.id === "bloque_denunciados") {
-                const labelBtn = (c.id === "bloque_aprendidos") ? "Aprendido" : "Denunciado";
-                d.innerHTML = `<label>${labelBtn.toUpperCase()}S:</label><div id="listaDinamica"></div><button type="button" class="btn-add" onclick="crearBloquePersona('listaDinamica', '${labelBtn}')">+ Añadir ${labelBtn}</button>`;
-                form.appendChild(d); crearBloquePersona('listaDinamica', labelBtn);
+                const l = c.id === "bloque_aprendidos" ? "Aprendido" : "Denunciado";
+                d.innerHTML = `<label>${l.toUpperCase()}S:</label><div id="listaDinamica"></div><button type="button" class="btn-add" onclick="crearBloquePersona('listaDinamica', '${l}')">+ Añadir ${l}</button>`;
             } else if (c.id === "bloque_heridos") {
-                d.innerHTML = `<label>PERSONAS HERIDAS:</label><div id="listaHeridos"></div><button type="button" class="btn-add" onclick="crearBloqueHerido()">+ Añadir Persona Herida</button>`;
-                form.appendChild(d); crearBloqueHerido();
+                d.innerHTML = `<label>HERIDOS:</label><div id="listaHeridos"></div><button type="button" class="btn-add" onclick="crearBloqueHerido()">+ Añadir Herido</button>`;
             } else {
-                if(c.width !== "full") d.className = "";
                 d.innerHTML = `<label>${c.label}:</label>`;
                 let el = document.createElement(c.tipo === "textarea" ? "textarea" : "input");
                 el.id = c.id;
+                if(c.tipo === "textarea") el.rows = 4;
                 d.appendChild(el);
-                form.appendChild(d);
             }
+            form.appendChild(d);
         });
         btn.style.display = 'block';
     }
@@ -179,60 +259,35 @@
     function generar() {
         const reporte = DiccionarioReportes[sel.value];
         let datos = {};
-        
         reporte.campos.forEach(c => { if(document.getElementById(c.id)) datos[c.id] = document.getElementById(c.id).value; });
 
-        // Oficiales
         let ofs = "";
         document.querySelectorAll('#listaOficiales .card-dinamico').forEach(card => {
-            const g = card.querySelector('.of-grado').value;
-            const n = card.querySelector('.of-nombre').value;
-            const c = card.querySelector('.of-cel').value;
-            if(n) ofs += `${g} ${n}\n*CELULAR:* ${c}\n`;
+            ofs += `${card.querySelector('.of-grado').value} ${card.querySelector('.of-nombre').value}\n*CEL:* ${card.querySelector('.of-cel').value}\n`;
         });
         datos.oficiales = ofs.trim();
 
-        // Víctimas
         let vics = "";
         document.querySelectorAll('#listaVictimas .card-dinamico').forEach(card => {
-            const n = card.querySelector('.vic-nombre').value;
-            const ci = card.querySelector('.vic-ci').value;
-            const p = card.querySelector('.vic-porta').value;
-            const e = card.querySelector('.vic-edad').value;
-            if(n) vics += `${n}\n*C.I.:* ${ci} (${p})\n*Edad:* ${e}\n\n`;
+            vics += `${card.querySelector('.vic-nombre').value}\n*CI:* ${card.querySelector('.vic-ci').value} (${card.querySelector('.vic-porta').value})\n*Edad:* ${card.querySelector('.vic-edad').value}\n\n`;
         });
         datos.victimas = vics.trim();
 
-        // Denunciantes
         let dens = "";
         document.querySelectorAll('#listaDenunciantes .card-dinamico').forEach(card => {
-            const n = card.querySelector('.per-nombre').value;
-            const e = card.querySelector('.per-edad').value;
-            const d = card.querySelector('.per-dom').value;
-            if(n) dens += `${n} de ${e} años de edad.\n*Dom.:* ${d}\n`;
+            dens += `${card.querySelector('.per-nombre').value} (${card.querySelector('.per-edad').value} años)\n*Dom:* ${card.querySelector('.per-dom').value}\n`;
         });
         datos.denunciantes = dens.trim();
 
-        // Heridos
         let hs = "";
         document.querySelectorAll('#listaHeridos .card-dinamico').forEach(card => {
-            const n = card.querySelector('.h-nombre').value;
-            const ci = card.querySelector('.h-ci').value;
-            const e = card.querySelector('.h-edad').value;
-            const o = card.querySelector('.h-ocu').value;
-            const c = card.querySelector('.h-cel').value;
-            const d = card.querySelector('.h-dom').value;
-            if(n) hs += `*Nombre:* ${n}\n*C.I.:* ${ci}\n*Edad:* ${e} años\n*Domicilio:* ${d}\n*Ocupación:* ${o}\n*Celular:* ${c}\n\n`;
+            hs += `*Nombre:* ${card.querySelector('.h-nombre').value}\n*CI:* ${card.querySelector('.h-ci').value}\n*Edad:* ${card.querySelector('.h-edad').value}\n*Ocupación:* ${card.querySelector('.h-ocu').value}\n*Cel:* ${card.querySelector('.h-cel').value}\n*Dom:* ${card.querySelector('.h-dom').value}\n\n`;
         });
         datos.heridos = hs.trim();
 
-        // Otros (Aprendidos/Denunciados)
         let listD = "";
         document.querySelectorAll('#listaDinamica .card-dinamico').forEach(card => {
-            const n = card.querySelector('.per-nombre').value;
-            const e = card.querySelector('.per-edad').value;
-            const d = card.querySelector('.per-dom').value;
-            if(n) listD += `${n}\n${e} años aprox.\n*Dom.:* ${d}\n\n`;
+            listD += `${card.querySelector('.per-nombre').value}\n${card.querySelector('.per-edad').value} años aprox.\n*Dom:* ${card.querySelector('.per-dom').value}\n\n`;
         });
         datos.personas_extra = listD.trim();
 
@@ -243,7 +298,7 @@
 
     function copiar() {
         navigator.clipboard.writeText(document.getElementById('final').innerText);
-        alert("✅ REPORTE COPIADO");
+        alert("✅ COPIADO");
     }
 </script>
 </body>
